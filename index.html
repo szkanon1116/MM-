@@ -74,17 +74,17 @@
 
                     function calculate(){
                     
-                    const target = {
-                    10000:0,
-                    5000:6,
-                    1000:10,
-                    500:20,
-                    100:100,
-                    50:0,
-                    10:0,
-                    5:0,
-                    1:0
-                    };
+                        const target = {
+                        10000:0,
+                        5000:6,
+                        1000:10,
+                        500:20,
+                        100:98,
+                        50:4,
+                        10:0,
+                        5:0,
+                        1:0
+                        };
                     
                     const moneyList = [
                     10000,
@@ -115,6 +115,31 @@
                     total += count * money;
                     
                     }
+
+                    const now = new Date();
+
+                        const timeText =
+                        now.getHours().toString().padStart(2,"0")
+                        +
+                        ":"
+                        +
+                        now.getMinutes().toString().padStart(2,"0");
+
+                        let registerText = "";
+
+                        for(let money of moneyList){
+
+                        if(current[money]>0){
+
+                        registerText +=
+                        money+
+                        "円 × "+
+                        current[money]+
+                        "枚<br>";
+
+                        }
+
+                        }
                     
                     const sales =
                     total - 60000;
@@ -207,9 +232,141 @@
                     
                     }
                     
-                    document.getElementById(
-                    "result"
-                    ).innerHTML =
+                    document.getElementById("result").innerHTML =
+
+                        "<h2>💰レジ金合計</h2>"
+
+                        +
+
+                        "<div style='font-size:40px;font-weight:bold;'>"
+
+                        +
+
+                        total.toLocaleString()
+
+                        +
+
+                        "円</div>"
+
+                        +
+
+                        "<div style='color:#666;font-size:14px;'>"
+
+                        +
+
+                        timeText
+
+                        +
+
+                        " 入力完了</div><br>"
+
+                        +
+
+                        "<div style='font-size:15px;line-height:1.8;'>"
+
+                        +
+
+                        registerText
+
+                        +
+
+                        "</div><hr>"
+
+                        +
+
+                        "<h2>💰今日の売上</h2>"
+
+                        +
+
+                        sales.toLocaleString()
+
+                        +
+
+                        "円"
+
+                        +
+
+                        "<h2>💸売上として抜くお金</h2>"
+
+                        +
+
+                        salesText
+
+                        +
+
+                        "<hr>"
+
+                        +
+
+                        "<b>抜く金額合計：</b>"
+
+                        +
+
+                        actualSales.toLocaleString()
+
+                        +
+
+                        "円<br>"
+
+                        +
+
+                        "<b>誤差：</b>"
+
+                        +
+
+                        (sales-actualSales)
+
+                        +
+
+                        "円"
+
+                        +
+
+                        "<hr>"
+
+                        +
+
+                        "<h2>📤新井さんに渡すお金</h2>"
+
+                        +
+
+                        (giveText || "渡すお金はありません")
+
+                        +
+
+                        "<h2>📥新井さんからもらうお金</h2>"
+
+                        +
+
+                        (receiveText || "もらうお金はありません")
+
+                        +
+
+                        "<hr>"
+
+                        +
+
+                        "<h2>✅明日の釣り銭</h2>"
+
+                        +
+
+                        "5000円 × 6枚<br>"
+
+                        +
+
+                        "1000円 × 10枚<br>"
+
+                        +
+
+                        "500円 × 20枚<br>"
+
+                        +
+
+                        "100円 × 98枚<br>"
+
+                        +
+
+                        "50円 × 4枚";
                     
                     "<h2>💰今日の売上</h2>" +
                     

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新井さん両替支援システム</title>
+<style>
+
+    body{
+        font-family:sans-serif;
+        max-width:800px;
+        margin:auto;
+        padding:20px;
+    }
+    
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+    
+    th,td{
+        border:1px solid #ccc;
+        padding:8px;
+        text-align:center;
+    }
+    
+    input{
+        width:80px;
+    }
+    
+    button{
+        width:100%;
+        padding:15px;
+        font-size:18px;
+        margin-top:20px;
+    }
+    
+    #result{
+        margin-top:20px;
+        border:1px solid #ccc;
+        padding:20px;
+    }
+    
+    h2{
+        margin-top:20px;
+    }
+    
+    </style>
+</head>
+<body>
+    <h1>💰新井さん両替支援システム</h1>
+    <table>
+        <tr>
+            <th>金種</th>
+            <th>枚数</th>
+            </tr>
+            <tr><td>10000円</td><td><input id="d10000" type="number" value="0"></td></tr>
+            <tr><td>5000円</td><td><input id="d5000" type="number" value="0"></td></tr>
+            <tr><td>1000円</td><td><input id="d1000" type="number" value="0"></td></tr>
+            <tr><td>500円</td><td><input id="d500" type="number" value="0"></td></tr>
+            <tr><td>100円</td><td><input id="d100" type="number" value="0"></td></tr>
+            <tr><td>50円</td><td><input id="d50" type="number" value="0"></td></tr>
+            <tr><td>10円</td><td><input id="d10" type="number" value="0"></td></tr>
+            <tr><td>5円</td><td><input id="d5" type="number" value="0"></td></tr>
+            <tr><td>1円</td><td><input id="d1" type="number" value="0"></td></tr>
+        </table>
+        <button onclick="calculate()">
+            閉店処理スタート
+            </button>
+            <div id="result">
+                ここに結果が表示されます
+                </div>
+                <script>
+
+                    function calculate(){
+                    
+                    const target = {
+                    10000:0,
+                    5000:6,
+                    1000:10,
+                    500:20,
+                    100:100,
+                    50:0,
+                    10:0,
+                    5:0,
+                    1:0
+                    };
+                    
+                    const moneyList = [
+                    10000,
+                    5000,
+                    1000,
+                    500,
+                    100,
+                    50,
+                    10,
+                    5,
+                    1
+                    ];
+                    
+                    let current = {};
+                    let total = 0;
+                    
+                    for(let money of moneyList){
+                    
+                    let count =
+                    Number(
+                    document.getElementById(
+                    "d"+money
+                    ).value
+                    ) || 0;
+                    
+                    current[money] = count;
+                    
+                    total += count * money;
+                    
+                    }
+                    
+                    const sales =
+                    total - 60000;
+                    
+                    let remainingSales =
+                    sales;
+                    
+                    let salesResult = {};
+                    
+                    for(let money of moneyList){
+                    salesResult[money] = 0;
+                    }
+                    
+                    const priority = [
+                    50,
+                    10,
+                    5,
+                    1,
+                    10000,
+                    1000,
+                    500,
+                    100,
+                    5000
+                    ];
+                    
+                    for(let money of priority){
+                    
+                    while(
+                    current[money] > 0 &&
+                    remainingSales >= money
+                    ){
+                    
+                    current[money]--;
+                    salesResult[money]++;
+                    remainingSales -= money;
+                    
+                    }
+                    
+                    }
+                    
+                    let salesText = "";
+                    let actualSales = 0;
+                    
+                    for(let money of moneyList){
+                    
+                    if(salesResult[money] > 0){
+                    
+                    salesText +=
+                    money +
+                    "円 × " +
+                    salesResult[money] +
+                    "枚<br>";
+                    
+                    actualSales +=
+                    money *
+                    salesResult[money];
+                    
+                    }
+                    
+                    }
+                    
+                    let giveText = "";
+                    let receiveText = "";
+                    
+                    for(let money of moneyList){
+                    
+                    let diff =
+                    current[money] -
+                    target[money];
+                    
+                    if(diff > 0){
+                    
+                    giveText +=
+                    money +
+                    "円 × " +
+                    diff +
+                    "枚<br>";
+                    
+                    }
+                    
+                    if(diff < 0){
+                    
+                    receiveText +=
+                    money +
+                    "円 × " +
+                    Math.abs(diff) +
+                    "枚<br>";
+                    
+                    }
+                    
+                    }
+                    
+                    document.getElementById(
+                    "result"
+                    ).innerHTML =
+                    
+                    "<h2>💰今日の売上</h2>" +
+                    
+                    sales.toLocaleString() +
+                    
+                    "円"
+                    
+                    +
+                    
+                    "<h2>💸売上として抜くお金</h2>"
+                    
+                    +
+                    
+                    salesText
+                    
+                    +
+                    
+                    "<hr>"
+                    
+                    +
+                    
+                    "<b>抜く金額合計：</b>"
+                    
+                    +
+                    
+                    actualSales.toLocaleString()
+                    
+                    +
+                    
+                    "円<br>"
+                    
+                    +
+                    
+                    "<b>誤差：</b>"
+                    
+                    +
+                    
+                    (sales - actualSales)
+                    
+                    +
+                    
+                    "円"
+                    
+                    +
+                    
+                    "<hr>"
+                    
+                    +
+                    
+                    "<h2>📤新井さんに渡すお金</h2>"
+                    
+                    +
+                    
+                    (giveText || "渡すお金はありません")
+                    
+                    +
+                    
+                    "<h2>📥新井さんからもらうお金</h2>"
+                    
+                    +
+                    
+                    (receiveText || "もらうお金はありません")
+                    
+                    +
+                    
+                    "<hr>"
+                    
+                    +
+                    
+                    "<h2>✅明日の釣り銭</h2>"
+                    
+                    +
+                    
+                    "5000円 × 6枚<br>"
+                    
+                    +
+                    
+                    "1000円 × 10枚<br>"
+                    
+                    +
+                    
+                    "500円 × 20枚<br>"
+                    
+                    +
+                    
+                    "100円 × 100枚";
+                    
+                    }
+                    
+                    </script>
+</body>
+</html>
+                                                                            
